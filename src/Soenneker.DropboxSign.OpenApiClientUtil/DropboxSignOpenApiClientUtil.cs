@@ -20,9 +20,10 @@ public sealed class DropboxSignOpenApiClientUtil : IDropboxSignOpenApiClientUtil
 
     public DropboxSignOpenApiClientUtil(IDropboxSignOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<DropboxSignOpenApiClient>(async token =>
+        _client = new AsyncSingleton<DropboxSignOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IDropboxSignOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
