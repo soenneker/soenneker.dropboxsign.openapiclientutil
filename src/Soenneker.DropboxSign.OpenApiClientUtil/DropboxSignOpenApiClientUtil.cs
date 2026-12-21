@@ -16,6 +16,7 @@ namespace Soenneker.DropboxSign.OpenApiClientUtil;
 ///<inheritdoc cref="IDropboxSignOpenApiClientUtil"/>
 public sealed class DropboxSignOpenApiClientUtil : IDropboxSignOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<DropboxSignOpenApiClient> _client;
 
     public DropboxSignOpenApiClientUtil(IDropboxSignOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class DropboxSignOpenApiClientUtil : IDropboxSignOpenApiClientUtil
             var clientProvider = (IDropboxSignOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new DropboxSignOpenApiClient(requestAdapter);
         });
