@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.DropboxSign.HttpClients" Version="11.0.236" />
-        <PackageReference Include="Soenneker.DropboxSign.OpenApiClient" Version="11.0.80" />
+        <PackageReference Include="Soenneker.DropboxSign.OpenApiClient" Version="11.0.81" />
     </ItemGroup>
 </Project>
